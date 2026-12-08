@@ -30,7 +30,7 @@ public sealed record DeviceInfo(string Name, string Android, string Connection, 
         {
             connection = "USB";
         }
-        var version = Companion.InstalledVersionName(s);
+        var version = AndroidMirror.Device.Companion.InstalledVersionName(s);
         return new DeviceInfo(model.Replace('_', ' '), $"Android {release}", connection,
             version != null ? $"已安装 {version}" : "未安装");
     }

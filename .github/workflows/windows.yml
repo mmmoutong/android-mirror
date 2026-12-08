@@ -45,7 +45,9 @@ jobs:
           New-Item -ItemType Directory -Force android-companion/dist | Out-Null
           gh release download $env:RELEASE_TAG -p Mirror-Assistant.apk -O android-companion/dist/companion.apk
 
+      # 测试失败也继续编译，一次看到全部错误（任务仍会标记为失败，不会上传 Release）
       - name: Build
+        if: ${{ !cancelled() }}
         run: ./windows/scripts/build.ps1
 
       - name: Package
