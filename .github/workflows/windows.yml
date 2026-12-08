@@ -1,0 +1,63 @@
+name: Windows
+
+on:
+  push:
+    branches: [main]
+    paths: ['windows/**', '.github/workflows/windows.yml']
+  pull_request:
+    paths: ['windows/**', '.github/workflows/windows.yml']
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: '把编译结果上传到这个 Release（如 v0.1.0），留空只编译'
+        required: false
+  release:
+    types: [published]
+
+env:
+  RELEASE_TAG: ${{ github.event.release.tag_name || inputs.release_tag }}
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Protocol tests
+        run: dotnet test windows/tests/AndroidMirror.Protocol.Tests
+
+      # Mirror 助手用本机密钥签名，发布时从 Release 里取已签名的 APK 一起打包
+      - name: Get companion APK
+        if: env.RELEASE_TAG != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          New-Item -ItemType Directory -Force android-companion/dist | Out-Null
+          gh release download $env:RELEASE_TAG -p Mirror-Assistant.apk -O android-companion/dist/companion.apk
+
+      - name: Build
+        run: ./windows/scripts/build.ps1
+
+      - name: Package
+        run: Compress-Archive -Path 'windows/dist/Android Mirror' -DestinationPath Android-Mirror-Windows-x64.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Android-Mirror-Windows-x64
+          path: windows/dist/
+
+      - name: Upload to release
+        if: env.RELEASE_TAG != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload $env:RELEASE_TAG Android-Mirror-Windows-x64.zip --clobber
