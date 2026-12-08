@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Mirror 助手</string>
+    <string name="intro">配合 Mac 上的 Android Mirror 使用。各项权限会在 Mac 连接手机时自动授予。</string>
+    <string name="checks">检查项</string>
+    <string name="settings">设置</string>
+    <string name="auto_keep">自动保持无线调试</string>
+    <string name="auto_keep_hint">只在以前开过无线调试的 Wi-Fi 上自动打开。想手动关掉无线调试时，先关掉这个开关。</string>
+    <string name="pair">扫码连接 Mac</string>
+    <string name="pair_hint">打开「无线调试」，点「使用二维码配对设备」，扫描 Mac 上 Android Mirror 窗口里的二维码。</string>
+</resources>

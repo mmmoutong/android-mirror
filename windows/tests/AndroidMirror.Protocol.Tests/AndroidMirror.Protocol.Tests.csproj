@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    协议自测：直接编译 Core 里与平台无关的源码（不含 Media 的 D3D/FFmpeg 部分），
+    目标框架用普通的 net10.0，所以在 Mac 上也能 `dotnet test`。
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <RootNamespace>AndroidMirror.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\src\AndroidMirror.Core\**\*.cs" Exclude="..\..\src\AndroidMirror.Core\Media\**;..\..\src\AndroidMirror.Core\obj\**;..\..\src\AndroidMirror.Core\bin\**" LinkBase="Core" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.*" />
+    <PackageReference Include="xunit" Version="2.*" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.*" />
+    <PackageReference Include="QRCoder" Version="1.6.0" />
+  </ItemGroup>
+</Project>

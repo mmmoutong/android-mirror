@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Material 3 配色（深色） -->
+<resources>
+    <color name="md_primary">#96D5A6</color>
+    <color name="md_on_primary">#00391C</color>
+    <color name="md_primary_container">#12512E</color>
+    <color name="md_on_primary_container">#B1F1C1</color>
+    <color name="md_secondary_container">#384B3C</color>
+    <color name="md_on_secondary_container">#D2E8D4</color>
+    <color name="md_surface">#0F1511</color>
+    <color name="md_surface_container">#1C211D</color>
+    <color name="md_surface_container_high">#262B27</color>
+    <color name="md_surface_container_highest">#313631</color>
+    <color name="md_on_surface">#DFE4DD</color>
+    <color name="md_on_surface_variant">#C0C9BF</color>
+    <color name="md_outline">#8A938A</color>
+    <color name="md_outline_variant">#414942</color>
+    <color name="md_error">#FFB4AB</color>
+    <color name="md_on_error">#690005</color>
+    <color name="md_error_container">#93000A</color>
+    <color name="md_on_error_container">#FFDAD6</color>
+</resources>

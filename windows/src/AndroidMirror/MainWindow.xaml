@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="AndroidMirror.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ui="using:AndroidMirror.UI"
+    Title="Android Mirror">
+
+    <!-- Mica 作为窗口底层材质（Windows 11 设计规范） -->
+    <Window.SystemBackdrop>
+        <MicaBackdrop />
+    </Window.SystemBackdrop>
+
+    <Grid x:Name="Root">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!--
+          自定义标题栏（48px，含可交互控件）：
+          左边 App 图标 + 设备名 + 状态；中间三种模式；右边设置按钮，再右是系统的最小化/最大化/关闭。
+        -->
+        <TitleBar
+            x:Name="AppTitleBar"
+            Title="安卓手机"
+            Subtitle="正在连接…"
+            BackRequested="AppTitleBar_BackRequested"
+            IsBackButtonVisible="False">
+            <TitleBar.IconSource>
+                <ImageIconSource ImageSource="ms-appx:///Assets/AppIcon.png" />
+            </TitleBar.IconSource>
+            <TitleBar.Content>
+                <SelectorBar x:Name="ModeBar" SelectionChanged="ModeBar_SelectionChanged">
+                    <SelectorBarItem
+                        x:Name="ModeLockItem"
+                        Tag="VirtualDisplay"
+                        Text="锁屏"
+                        ToolTipService.ToolTip="锁屏模式（Ctrl+1）：手机可以锁屏，画面按手机尺寸排版" />
+                    <SelectorBarItem
+                        x:Name="ModeMirrorItem"
+                        Tag="Mirror"
+                        Text="完全镜像"
+                        ToolTipService.ToolTip="完全镜像（Ctrl+2）：显示手机屏幕上的内容" />
+                    <SelectorBarItem
+                        x:Name="ModeLargeItem"
+                        Tag="LargeScreen"
+                        Text="大屏"
+                        ToolTipService.ToolTip="大屏模式（Ctrl+3）：App 使用平板布局" />
+                </SelectorBar>
+            </TitleBar.Content>
+            <TitleBar.RightHeader>
+                <Button
+                    x:Name="SettingsButton"
+                    Margin="0,0,4,0"
+                    AutomationProperties.Name="设置"
+                    Click="SettingsButton_Click"
+                    Style="{StaticResource SubtleIconButtonStyle}"
+                    ToolTipService.ToolTip="设置（Ctrl+,）">
+                    <FontIcon FontSize="16" Glyph="&#xE713;" />
+                </Button>
+            </TitleBar.RightHeader>
+        </TitleBar>
+
+        <!-- 镜像区域：有画面时为黑底，没有画面时透出 Mica，上面是状态卡片 -->
+        <Grid x:Name="MirrorHost" Grid.Row="1" SizeChanged="MirrorHost_SizeChanged">
+            <SwapChainPanel x:Name="VideoPanel" Visibility="Collapsed" />
+
+            <!-- 接收鼠标、触摸、滚轮和拖入的文件 -->
+            <Grid
+                x:Name="InputLayer"
+                AllowDrop="True"
+                AutomationProperties.Name="手机画面"
+                Background="Transparent" />
+
+            <!-- 接收键盘和 Windows 输入法上屏的文字；不可见，位置决定输入法候选框出现在哪里 -->
+            <TextBox
+                x:Name="InputSink"
+                Width="2"
+                Height="24"
+                Margin="16,0,0,60"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Bottom"
+                AcceptsReturn="False"
+                AutomationProperties.Name="向手机输入文字"
+                BorderThickness="0"
+                IsHitTestVisible="False"
+                IsSpellCheckEnabled="False"
+                IsTextPredictionEnabled="False"
+                Opacity="0" />
+
+            <ui:StatusOverlay x:Name="Overlay" />
+
+            <!-- 临时提示：传文件、拷贝、切换模式 -->
+            <InfoBar
+                x:Name="Toast"
+                MaxWidth="360"
+                Margin="12"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Top"
+                IsClosable="False"
+                IsOpen="False" />
+
+            <ui:NavBar
+                x:Name="NavBar"
+                Margin="0,0,0,12"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Bottom" />
+        </Grid>
+
+        <!-- 设置页：按 Windows 规范占满整个窗口，标题栏显示返回按钮 -->
+        <Frame x:Name="SettingsFrame" Grid.Row="1" Visibility="Collapsed" />
+    </Grid>
+</Window>

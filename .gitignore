@@ -1,0 +1,6 @@
+.DS_Store
+# 伴生 App 的签名密钥只留在本机
+android-companion/debug.keystore
+*.keystore
+*.jks
+android-companion/dist/

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="AndroidMirror.UI.NavBar"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    AutomationProperties.Name="安卓导航键">
+
+    <!--
+      安卓三键：浮在画面底部的临时控件，用 Acrylic（Windows 规范：亚克力用于临时出现的表面），
+      鼠标移动时出现，2.5 秒不动后淡出，开始打字时立即隐藏。
+    -->
+    <Border
+        x:Name="Bar"
+        Padding="4"
+        Background="{ThemeResource AcrylicInAppFillColorDefaultBrush}"
+        BorderBrush="{ThemeResource SurfaceStrokeColorFlyoutBrush}"
+        BorderThickness="1"
+        CornerRadius="{StaticResource OverlayCornerRadius}"
+        Opacity="0"
+        PointerEntered="Bar_PointerEntered"
+        PointerExited="Bar_PointerExited"
+        Translation="0,0,32">
+        <Border.OpacityTransition>
+            <ScalarTransition Duration="0:0:0.2" />
+        </Border.OpacityTransition>
+        <Border.Shadow>
+            <ThemeShadow />
+        </Border.Shadow>
+        <StackPanel Orientation="Horizontal" Spacing="4">
+            <Button
+                AutomationProperties.Name="返回"
+                Click="Back_Click"
+                Style="{StaticResource SubtleIconButtonStyle}"
+                ToolTipService.ToolTip="返回（Alt+← / 右键 / Esc）">
+                <FontIcon FontSize="16" Glyph="&#xE72B;" />
+            </Button>
+            <Button
+                AutomationProperties.Name="桌面"
+                Click="Home_Click"
+                Style="{StaticResource SubtleIconButtonStyle}"
+                ToolTipService.ToolTip="桌面（Alt+H / 中键）">
+                <FontIcon FontSize="16" Glyph="&#xE80F;" />
+            </Button>
+            <Button
+                AutomationProperties.Name="后台"
+                Click="Recents_Click"
+                Style="{StaticResource SubtleIconButtonStyle}"
+                ToolTipService.ToolTip="后台（Alt+R）">
+                <FontIcon FontSize="16" Glyph="&#xE7C4;" />
+            </Button>
+        </StackPanel>
+    </Border>
+</UserControl>

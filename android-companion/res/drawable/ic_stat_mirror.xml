@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 通知栏小图标：纯白单色，与启动图标同一图形 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <group android:scaleX="0.38" android:scaleY="0.38" android:translateX="-8.52" android:translateY="-8.52">
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="5" android:strokeLineJoin="round"
+        android:pathData="M49,34h10a5,5 0,0 1,5 5v30a5,5 0,0 1,-5 5h-10a5,5 0,0 1,-5 -5v-30a5,5 0,0 1,5 -5z" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="5" android:strokeLineCap="round"
+        android:pathData="M51.5,40h5" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="5" android:strokeLineCap="round"
+        android:pathData="M37.62,42.53A20,20 0,0 0,37.62 65.47M70.38,42.53A20,20 0,0 1,70.38 65.47" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="5" android:strokeLineCap="round"
+        android:pathData="M31.06,37.94A28,28 0,0 0,31.06 70.06M76.94,37.94A28,28 0,0 1,76.94 70.06" />
+    </group>
+</vector>

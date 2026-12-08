@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- 与界面无关的部分：adb、配对、scrcpy 协议与会话、视频解码渲染、通知通道、设置。 -->
+  <PropertyGroup>
+    <RootNamespace>AndroidMirror</RootNamespace>
+    <AssemblyName>AndroidMirror.Core</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- FFmpeg 7.1（avcodec-61）。scripts/fetch-deps.ps1 下载同一主版本的 DLL。 -->
+    <PackageReference Include="FFmpeg.AutoGen" Version="7.1.1" />
+    <PackageReference Include="Vortice.Direct3D11" Version="3.6.2" />
+    <PackageReference Include="Vortice.DXGI" Version="3.6.2" />
+    <PackageReference Include="QRCoder" Version="1.6.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="AndroidMirror.Protocol.Tests" />
+  </ItemGroup>
+</Project>

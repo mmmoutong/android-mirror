@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Material 3 配色（浅色，绿色种子，与 Mac 图标一致）；Android 12+ 改用系统动态取色 -->
+<resources>
+    <color name="md_primary">#2E6A44</color>
+    <color name="md_on_primary">#FFFFFF</color>
+    <color name="md_primary_container">#B1F1C1</color>
+    <color name="md_on_primary_container">#00210E</color>
+    <color name="md_secondary_container">#D2E8D4</color>
+    <color name="md_on_secondary_container">#0D1F13</color>
+    <color name="md_surface">#F6FBF3</color>
+    <color name="md_surface_container">#EAEFE8</color>
+    <color name="md_surface_container_high">#E4EAE3</color>
+    <color name="md_surface_container_highest">#DFE4DD</color>
+    <color name="md_on_surface">#181D19</color>
+    <color name="md_on_surface_variant">#414942</color>
+    <color name="md_outline">#717970</color>
+    <color name="md_outline_variant">#C0C9BF</color>
+    <color name="md_error">#BA1A1A</color>
+    <color name="md_on_error">#FFFFFF</color>
+    <color name="md_error_container">#FFDAD6</color>
+    <color name="md_on_error_container">#410002</color>
+</resources>

@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="AndroidMirror.UI.PairingView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <UserControl.Resources>
+        <!-- 步骤编号：强调色圆点 -->
+        <Style x:Key="StepNumberStyle" TargetType="Border">
+            <Setter Property="Width" Value="24" />
+            <Setter Property="Height" Value="24" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="VerticalAlignment" Value="Top" />
+            <Setter Property="Background" Value="{ThemeResource AccentFillColorDefaultBrush}" />
+        </Style>
+        <Style x:Key="StepNumberTextStyle" BasedOn="{StaticResource CaptionTextBlockStyle}" TargetType="TextBlock">
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{ThemeResource TextOnAccentFillColorPrimaryBrush}" />
+        </Style>
+    </UserControl.Resources>
+
+    <StackPanel MaxWidth="400" HorizontalAlignment="Center" Spacing="16">
+        <StackPanel HorizontalAlignment="Center" Spacing="4">
+            <FontIcon
+                HorizontalAlignment="Center"
+                FontSize="36"
+                Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                Glyph="&#xE8EA;" />
+            <TextBlock
+                HorizontalAlignment="Center"
+                Style="{StaticResource SubtitleTextBlockStyle}"
+                Text="连接你的安卓手机" />
+            <TextBlock
+                HorizontalAlignment="Center"
+                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                Style="{StaticResource CaptionTextBlockStyle}"
+                Text="手机和电脑需要连接同一个 Wi-Fi" />
+        </StackPanel>
+
+        <!-- 二维码放在白色卡片里，深色主题下也能扫 -->
+        <Border
+            Padding="12"
+            HorizontalAlignment="Center"
+            Background="White"
+            CornerRadius="8">
+            <Image
+                x:Name="QrImage"
+                Width="180"
+                Height="180"
+                AutomationProperties.Name="配对二维码" />
+        </Border>
+
+        <StackPanel Spacing="10">
+            <Grid ColumnSpacing="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Border Style="{StaticResource StepNumberStyle}">
+                    <TextBlock Style="{StaticResource StepNumberTextStyle}" Text="1" />
+                </Border>
+                <TextBlock Grid.Column="1" TextWrapping="Wrap">
+                    <Run Text="在手机上打开" />
+                    <Run FontWeight="SemiBold" Text="设置 → 系统 → 开发者选项" />
+                </TextBlock>
+            </Grid>
+            <Grid ColumnSpacing="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Border Style="{StaticResource StepNumberStyle}">
+                    <TextBlock Style="{StaticResource StepNumberTextStyle}" Text="2" />
+                </Border>
+                <TextBlock Grid.Column="1" TextWrapping="Wrap">
+                    <Run Text="点进" />
+                    <Run FontWeight="SemiBold" Text="无线调试" />
+                    <Run Text="，打开开关" />
+                </TextBlock>
+            </Grid>
+            <Grid ColumnSpacing="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Border Style="{StaticResource StepNumberStyle}">
+                    <TextBlock Style="{StaticResource StepNumberTextStyle}" Text="3" />
+                </Border>
+                <TextBlock Grid.Column="1" TextWrapping="Wrap">
+                    <Run Text="点" />
+                    <Run FontWeight="SemiBold" Text="使用二维码配对设备" />
+                    <Run Text="，扫描上面的二维码" />
+                </TextBlock>
+            </Grid>
+        </StackPanel>
+
+        <InfoBar
+            x:Name="Message"
+            IsClosable="False"
+            IsOpen="False" />
+
+        <TextBlock
+            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+            Style="{StaticResource CaptionTextBlockStyle}"
+            Text="已经配对过？打开手机的「无线调试」即可自动连接。"
+            TextWrapping="Wrap" />
+
+        <!-- 扫不了码时的备选：配对码 -->
+        <Expander
+            x:Name="CodeExpander"
+            HorizontalAlignment="Stretch"
+            HorizontalContentAlignment="Stretch"
+            Expanding="CodeExpander_Expanding"
+            Header="使用配对码配对">
+            <StackPanel Spacing="12">
+                <TextBlock
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    Style="{StaticResource CaptionTextBlockStyle}"
+                    Text="在手机的「无线调试」里点「使用配对码配对设备」，然后填入手机上显示的内容。"
+                    TextWrapping="Wrap" />
+                <TextBox
+                    x:Name="AddressBox"
+                    Header="IP 地址和端口"
+                    PlaceholderText="192.168.1.23:37011" />
+                <TextBox
+                    x:Name="CodeBox"
+                    Header="WLAN 配对码"
+                    InputScope="Number"
+                    MaxLength="6"
+                    PlaceholderText="6 位数字" />
+                <Button
+                    x:Name="PairButton"
+                    HorizontalAlignment="Right"
+                    Click="PairButton_Click"
+                    Content="配对"
+                    Style="{StaticResource AccentButtonStyle}" />
+            </StackPanel>
+        </Expander>
+    </StackPanel>
+</UserControl>

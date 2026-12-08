@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 自适应图标前景：白色手机 + 两侧电波，落在 66dp 安全区内 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="3.5" android:strokeLineJoin="round"
+        android:pathData="M49,34h10a5,5 0,0 1,5 5v30a5,5 0,0 1,-5 5h-10a5,5 0,0 1,-5 -5v-30a5,5 0,0 1,5 -5z" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="3.5" android:strokeLineCap="round"
+        android:pathData="M51.5,40h5" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="3.5" android:strokeLineCap="round"
+        android:pathData="M37.62,42.53A20,20 0,0 0,37.62 65.47M70.38,42.53A20,20 0,0 1,70.38 65.47" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="3.5" android:strokeLineCap="round"
+        android:pathData="M31.06,37.94A28,28 0,0 0,31.06 70.06M76.94,37.94A28,28 0,0 1,76.94 70.06" />
+</vector>
