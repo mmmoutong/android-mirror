@@ -6,8 +6,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- FFmpeg 7.1（avcodec-61）。scripts/fetch-deps.ps1 下载同一主版本的 DLL。 -->
-    <PackageReference Include="FFmpeg.AutoGen" Version="7.1.1" />
+    <!-- FFmpeg 8.1（avcodec-62）。scripts/fetch-deps.ps1 下载同一主版本的 DLL。 -->
+    <PackageReference Include="FFmpeg.AutoGen" Version="8.1.0" />
     <PackageReference Include="Vortice.Direct3D11" Version="3.6.2" />
     <PackageReference Include="Vortice.DXGI" Version="3.6.2" />
     <PackageReference Include="QRCoder" Version="1.6.0" />

@@ -1,6 +1,6 @@
 ﻿# 下载运行所需的第三方文件到 windows\deps\（已存在则跳过，-Force 重新下载）：
 #   - scrcpy 官方 Windows 版（v5.0.1，与 Mac 版一致）：取 adb.exe、AdbWin*.dll、scrcpy-server
-#   - FFmpeg 7.1 LGPL 动态库（BtbN 构建，含 D3D11VA 硬件解码）：与 FFmpeg.AutoGen 7.1 对应
+#   - FFmpeg 8.1 LGPL 动态库（BtbN 构建，含 D3D11VA 硬件解码）：与 FFmpeg.AutoGen 8.1 对应
 param([switch]$Force)
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
@@ -10,11 +10,11 @@ $Deps = Join-Path $Root 'deps'
 
 $ScrcpyVersion = '5.0.1'   # 必须与 ScrcpySession.ServerVersion 一致
 $ScrcpyUrl = "https://github.com/Genymobile/scrcpy/releases/download/v$ScrcpyVersion/scrcpy-win64-v$ScrcpyVersion.zip"
-$FFmpegUrl = 'https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-n7.1-latest-win64-lgpl-shared-7.1.zip'
-$FFmpegMajor = 61          # avcodec-61.dll = FFmpeg 7.x
+$FFmpegUrl = 'https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-win64-lgpl-shared-8.1.zip'
+$FFmpegMajor = 62          # avcodec-62.dll = FFmpeg 8.x
 
 # 首次下载后会打印 SHA-256；填到这里以后每次都会校验（scrcpy 的发布页也列出了官方哈希）
-$ScrcpySha256 = ''
+$ScrcpySha256 = 'b12a2c4ee8be317422451fc7dcf8ee20a71b5ea7ef9ad73ddd825a25316227a5'
 
 function Get-Zip([string]$Url, [string]$Name) {
     $tmp = Join-Path ([IO.Path]::GetTempPath()) ("am-" + [Guid]::NewGuid())
@@ -59,7 +59,7 @@ if ($Force -or -not (Test-Path (Join-Path $ffDir "avcodec-$FFmpegMajor.dll"))) {
     if ($license) { Copy-Item $license.FullName (Join-Path $ffDir 'FFmpeg-LICENSE.txt') }
     Remove-Item -Recurse -Force $z.Tmp
     if (-not (Test-Path (Join-Path $ffDir "avcodec-$FFmpegMajor.dll"))) {
-        throw "下载的 FFmpeg 不是 7.x（没有 avcodec-$FFmpegMajor.dll），与 FFmpeg.AutoGen 7.1 不匹配"
+        throw "下载的 FFmpeg 不是 8.x（没有 avcodec-$FFmpegMajor.dll），与 FFmpeg.AutoGen 8.1 不匹配"
     }
 }
 

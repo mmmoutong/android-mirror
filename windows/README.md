@@ -19,7 +19,7 @@ powershell -ExecutionPolicy Bypass -File windows\scripts\install.ps1
 
 脚本会：
 
-1. `fetch-deps.ps1`：下载 scrcpy 5.0.1 官方 Windows 版（取 `adb.exe` 和 `scrcpy-server`）和 FFmpeg 7.1 LGPL 动态库，放到 `windows\deps\`；
+1. `fetch-deps.ps1`：下载 scrcpy 5.0.1 官方 Windows 版（取 `adb.exe` 和 `scrcpy-server`）和 FFmpeg 8.1 LGPL 动态库，放到 `windows\deps\`；
 2. `build.ps1`：`dotnet publish` 成 `windows\dist\Android Mirror\`，并把 adb、FFmpeg、scrcpy-server、Mirror 助手复制进去；
 3. 复制到 `%LOCALAPPDATA%\Programs\Android Mirror`，在开始菜单创建快捷方式并启动。
 

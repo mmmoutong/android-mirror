@@ -6,7 +6,7 @@
 |---|---|---|
 | [scrcpy](https://github.com/Genymobile/scrcpy) 服务端（scrcpy-server 5.0.1） | Mac 版、Windows 版 | Apache License 2.0 |
 | [Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools)（adb，取自 scrcpy 的 Windows 发布包） | Windows 版 | Apache License 2.0 |
-| [FFmpeg](https://ffmpeg.org) 7.1（[BtbN 的 LGPL 共享库构建](https://github.com/BtbN/FFmpeg-Builds)） | Windows 版 | LGPL 2.1 或更高版本 |
+| [FFmpeg](https://ffmpeg.org) 8.1（[BtbN 的 LGPL 共享库构建](https://github.com/BtbN/FFmpeg-Builds)） | Windows 版 | LGPL 2.1 或更高版本 |
 | [Windows App SDK](https://github.com/microsoft/WindowsAppSDK) | Windows 版 | MIT |
 | [Windows Community Toolkit](https://github.com/CommunityToolkit/Windows) | Windows 版 | MIT |
 | [H.NotifyIcon](https://github.com/HavenDV/H.NotifyIcon) | Windows 版 | MIT |
